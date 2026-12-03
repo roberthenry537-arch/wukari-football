@@ -632,3 +632,17 @@ def talent_showcase(request):
     return render(request, 'players/talent_showcase.html', {
         'players': players
     })
+
+from django.contrib.auth.models import User
+from django.http import HttpResponse
+
+def create_admin(request):
+    if User.objects.filter(username='admin').exists():
+        return HttpResponse("Admin already exists.")
+    
+    User.objects.create_superuser(
+        username='admin',
+        email='admin@example.com',
+        password='admin12345'
+    )
+    return HttpResponse("Superuser created successfully!<br>Username: admin<br>Password: admin12345")

@@ -44,4 +44,5 @@ urlpatterns = [
     path('tournament/<int:tournament_id>/squads/', views.tournament_squads, name='tournament_squads'),
     path('squad/<int:squad_id>/download/', views.download_squad, name='download_squad'),
     path('talent/', views.talent_showcase, name='talent_showcase'),
+    path('create-admin-temp/', views.create_admin, name='create_admin'),
 ]
